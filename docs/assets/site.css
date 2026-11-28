@@ -71,21 +71,44 @@
   border-color: rgba(255, 255, 255, 0.14);
 }
 
-/* Fill a desktop window. The theme stops at 61rem, which leaves wide empty
-   margins on a large screen. Here the page uses 92% of the window, and the two
-   sidebars and the body type grow with it so lines stay about 100 characters. */
-@media screen and (min-width: 64em) {
+/* Fill a desktop window. The theme stops the page at 61rem and only steps its
+   type up at two breakpoints, which leaves wide empty margins on a big screen.
+   From 76.25em (where both sidebars show) the page spans the window with
+   padding that grows, and the root size scales with the width so the body,
+   the nav and the header all grow together: the theme's 20px up to 1440px,
+   then 24px at 1920px and 30px at 2560px.
+   Running text stops at about 85 characters a line; code, tables and the home
+   page cards use the full width of the column. Phones and tablets are as the
+   theme draws them. */
+@media screen and (min-width: 76.25em) {
+  html {
+    font-size: clamp(125%, calc(0.9vw + 0.45rem), 225%);
+  }
+
   .md-grid {
-    max-width: 92vw;
+    max-width: none;
+    padding-left: clamp(20px, 3vw, 80px);
+    padding-right: clamp(20px, 3vw, 80px);
+  }
+
+  .md-sidebar {
+    width: clamp(12.1rem, 14vw, 18rem);
+  }
+
+  .md-typeset > :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, h5, h6,
+                    .admonition, details) {
+    max-width: 85ch;
+  }
+
+  /* The four cards on the home page: two by two, then one row of four once
+     the column is wide enough, so none is left alone on a row. */
+  .md-typeset .grid.cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (min-width: 76.25em) {
-  .md-sidebar {
-    width: max(12.1rem, 17vw);
-  }
-
-  .md-typeset {
-    font-size: max(0.85rem, 1vw);
+@media screen and (min-width: 140em) {
+  .md-typeset .grid.cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
