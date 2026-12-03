@@ -38,6 +38,9 @@ Vosk models are Kaldi models: tiny, CPU only, real time on anything, no punctuat
 
 The scribe does not care which model, only that a server speaks the OpenAI chat API. What matters is faithfulness to the transcript, and that tracks size and recency.
 
+!!! warning "A local model is not a state-of-the-art model"
+    Even the biggest model in this table is well behind the frontier cloud models (state of the art, or SOTA) at drafting notes. Expect more omissions, where something said in the visit is missing from the note, and more commissions, where the note contains something nobody said: an invented normal exam, a negative turned positive, the wrong dose. Expect to spend more time tuning the template and reading drafts closely. Each step down in size widens the gap. We have not run a cloud model side by side with these, so we cannot give you a number; count both kinds of error on your own test set ([Lesson 8](../08-evaluate.md)) and decide whether the result is good enough for you. If it is not, [Cloud models and PHI](../cloud-phi.md) covers the services that will sign a contract for patient data.
+
 | Class | Examples (Ollama names) | Needs | Faithfulness on drafting |
 |---|---|---|---|
 | 3 to 4B | `qwen3:4b`, `llama3.2:3b`, `gemma3:4b` | 4 GB VRAM or CPU with 8 GB RAM | Usable. Watch for invented normals and dropped list items |

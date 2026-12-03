@@ -18,7 +18,7 @@ Every ambient scribe, homemade or commercial, is the same pipeline:
 | 4. Review and sign | The clinician edits and attests | A small local web page |
 | 5. Storage | Keep what must be kept, delete the rest on schedule | Folders on an encrypted disk plus an audit log |
 
-Vendors add polish, EHR integration, support, and a monthly fee. The model quality underneath is the same open models, or close.
+Vendors add polish, EHR integration, support, and a monthly fee. Some also draft with large cloud models that no single home GPU can hold, which matters for note quality (see below).
 
 ## Why build your own
 
@@ -32,6 +32,7 @@ And honestly: because it is a satisfying thing to build.
 ## Why not
 
 - It is not certified software. You are responsible for every note you sign, as you already are.
+- A local model writes a weaker note than the best cloud models, the state of the art (SOTA). Expect more omissions (something said in the visit that the note leaves out) and more commissions (something in the note that nobody said), and more of your time spent tuning the template and checking drafts. The smaller the model, the wider the gap. We did not measure it against a cloud model; [Lesson 8](08-evaluate.md) shows how to count both kinds of error on your own visits.
 - Maintenance is yours: updating models, backups, the day the GPU driver breaks. Lesson 10 covers what that looks like.
 - Multi-clinician, multi-site, or anything exposed to the internet changes the risk picture entirely. That is where you get a professional; see the boundaries below.
 
